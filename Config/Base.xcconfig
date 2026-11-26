@@ -4,7 +4,7 @@
 BUNDLE_ID_PREFIX = com.example
 DEVELOPMENT_TEAM =
 CODE_SIGN_STYLE = Automatic
-CODE_SIGN_IDENTITY = Apple Development
+CODE_SIGN_IDENTITY[config=Debug] = Apple Development
 
 IOS_CODE_SIGN_STYLE = Automatic
 // Manual App Store signing (optional): profile names per iOS/watchOS target.
