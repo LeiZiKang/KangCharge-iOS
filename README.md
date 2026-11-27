@@ -16,6 +16,23 @@ Free on the App Store and 100% open source under the MIT License. Powered by the
 - **Home & Lock Screen Widgets + Redesigned Apple Watch App**: Circular load rings, LED meters, 3-page Digital Crown watchOS app, and 4 watch face complications.
 - **Xcode Cloud Ready**: Includes `ci_scripts/ci_post_clone.sh` — see [docs/XCODE_CLOUD.md](docs/XCODE_CLOUD.md).
 
+## Architecture & How It Works
+
+```mermaid
+flowchart LR
+    MCP["CANDYSIGN Charger<br/>ionbridge-mcp (HTTP+SSE)"] <-->|"Direct HTTPS/SSE"| CORE["KangChargeCore + KangChargeUI"]
+    EQ["Read-Only JSON<br/>equivalents.json"] -.->|"Optional GET + offline fallback"| CORE
+    CORE --> IOS["SugarWatt iOS & watchOS<br/>App · StandBy Desk · Widgets · Watch"]
+    IOS <--> KC["Keychain & App Groups"]
+    IOS <--> IC["Private iCloud KVS (Optional)"]
+```
+
+- **Direct device telemetry**: Credentials stay in Apple Keychain; the app connects directly to your `ionbridge-mcp` endpoint (or runs locally in Demo Mode without hardware).
+- **Shared Swift Package**: Protocol client, `EnergyLedger`, and shared UI components come from [KangChargeCore](https://github.com/LeiZiKang/KangChargeCore).
+- **Simple read-only JSON**: Energy equivalent labels are loaded from a lightweight read-only JSON catalog ([`sugarwatt-equivalents`](https://github.com/LeiZiKang/sugarwatt-equivalents)) with bundled offline fallback.
+
+See the full architecture & runtime walkthrough in **[KangChargeCore/ARCHITECTURE.md](https://github.com/LeiZiKang/KangChargeCore/blob/main/ARCHITECTURE.md)**.
+
 ## Build from Source
 
 ```bash
